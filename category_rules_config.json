@@ -1,0 +1,33 @@
+{
+  "allowedCategories": [
+    "Food",
+    "Transport",
+    "Housing",
+    "Utilities",
+    "Entertainment",
+    "Shopping",
+    "Healthcare",
+    "Education",
+    "Savings",
+    "Subscriptions",
+    "Income",
+    "Other"
+  ],
+  "aliases": {
+    "groceries": "Food",
+    "grocery": "Food",
+    "restaurant": "Food",
+    "uber": "Transport",
+    "lyft": "Transport",
+    "gas": "Transport",
+    "rent": "Housing",
+    "electric": "Utilities",
+    "internet": "Utilities",
+    "netflix": "Subscriptions",
+    "spotify": "Subscriptions",
+    "school": "Education",
+    "medical": "Healthcare",
+    "fun": "Entertainment",
+    "misc": "Other"
+  }
+}
