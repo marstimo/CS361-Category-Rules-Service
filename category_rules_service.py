@@ -4,7 +4,7 @@ import time
 from typing import Any, Dict, List, Optional
 
 REQUEST_FILE = "category_rules_request.json"
-DONE_FILE = "category_rules_done.json"
+RESPONSE_FILE = "category_rules_done.json"
 ERROR_FILE = "category_rules_error.json"
 DEFAULT_CONFIG_FILE = "category_rules_config.json"
 
@@ -125,14 +125,17 @@ def process_canonicalize(category: str, allowed_lookup: Dict[str, str], alias_lo
         "wasMapped": canonical_category is not None and canonical_category != category.strip()
     }
 
-
 def process_one_request() -> None:
-    safe_remove(DONE_FILE)
+    safe_remove(RESPONSE_FILE)
     safe_remove(ERROR_FILE)
 
     request_data = read_json(REQUEST_FILE)
     if not isinstance(request_data, dict):
         raise ValueError("Request file must contain a JSON object.")
+
+    print("\n--- CATEGORY RULES SERVICE ---")
+    print("Request received:")
+    print(request_data)
 
     validate_request(request_data)
 
@@ -150,7 +153,11 @@ def process_one_request() -> None:
         else process_canonicalize(category, allowed_lookup, alias_lookup)
     )
 
-    write_json(DONE_FILE, response)
+    write_json(RESPONSE_FILE, response)
+
+    print("Response written:")
+    print(response)
+    print("-------------------------------\n")
 
 
 def run_service() -> None:
